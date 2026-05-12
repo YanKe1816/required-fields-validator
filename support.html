@@ -3,60 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Support | Required Fields Validator</title>
+  <title>Support</title>
   <style>
+    :root {
+      --bg: #f7f4ef;
+      --panel: #fffdfa;
+      --text: #1f2933;
+      --muted: #52606d;
+      --accent: #8b5e34;
+      --border: #dccfbd;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 40px 20px;
-      font-family: Arial, sans-serif;
-      line-height: 1.6;
-      color: #1f2933;
-      background: #f8f8f8;
+      font-family: Georgia, "Times New Roman", serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #fff7ed 0%, transparent 28%),
+        linear-gradient(180deg, #efe7da 0%, var(--bg) 100%);
     }
     main {
-      max-width: 760px;
+      max-width: 860px;
       margin: 0 auto;
-      background: #ffffff;
-      border: 1px solid #d9dee5;
-      border-radius: 12px;
+      padding: 48px 20px 72px;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
       padding: 32px;
+      box-shadow: 0 12px 32px rgba(31, 41, 51, 0.08);
     }
     h1, h2 {
-      color: #102a43;
+      line-height: 1.15;
       margin-top: 0;
     }
-    p, li {
-      color: #334e68;
-    }
+    p { line-height: 1.6; color: var(--muted); }
     a {
-      color: #0b69a3;
-      text-decoration: none;
+      color: var(--accent);
     }
-    a:hover {
-      text-decoration: underline;
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
     }
-    ul {
-      padding-left: 20px;
+    .eyebrow {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-bottom: 12px;
     }
   </style>
 </head>
 <body>
   <main>
-    <h1>Support</h1>
-    <p>If you need help with the Required Fields Validator App, contact <a href="mailto:sidcraigau@gmail.com">sidcraigau@gmail.com</a>.</p>
+    <section class="panel">
+      <div class="eyebrow">Support</div>
+      <h1>Support</h1>
+      <p>If you need help with the Required Fields Validator App, contact <a href="mailto:sidcraigau@gmail.com">sidcraigau@gmail.com</a>.</p>
 
-    <h2>How to Reach Support</h2>
-    <p>Email your question or issue to <a href="mailto:sidcraigau@gmail.com">sidcraigau@gmail.com</a>. Include the input you submitted, the required fields you expected to validate, and the actual result you received.</p>
+      <h2>How to Reach Support</h2>
+      <p>Email your question or issue to <a href="mailto:sidcraigau@gmail.com">sidcraigau@gmail.com</a>. Include the structured input you submitted, the required fields you expected to validate, and the actual result you received.</p>
 
-    <h2>Appropriate Use Guidelines</h2>
-    <ul>
-      <li>Submit only structured data intended for required-field validation.</li>
-      <li>Do not use this App to request suggestions, summaries, recommendations, or action items.</li>
-      <li>This App is deterministic and only validates whether required fields are present.</li>
-    </ul>
+      <h2>Appropriate Use Guidelines</h2>
+      <p>Submit only structured data intended for required-field validation. Do not use this App to request suggestions, summaries, or action items. This App is deterministic and only validates whether required fields are present.</p>
 
-    <h2>Feedback and Issue Reports</h2>
-    <p>If you encounter a problem, send feedback with a short description of the issue, the expected validation behavior, and the actual output. This helps reproduce and review the issue quickly.</p>
+      <h2>Feedback and Issue Reports</h2>
+      <p>If you encounter a problem, send feedback with a short description of the issue, the expected validation behavior, and the actual output. This helps reproduce and review the issue quickly.</p>
+
+      <nav>
+        <a href="/">Home</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/support">Support</a>
+      </nav>
+    </section>
   </main>
 </body>
 </html>
