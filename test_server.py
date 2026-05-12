@@ -32,6 +32,9 @@ class RequiredFieldsValidatorTests(unittest.TestCase):
     def test_support_page_contains_required_content(self):
         html = server.support_html()
         self.assertIn("sidcraigau@gmail.com", html)
+        self.assertIn("How to Reach Support", html)
+        self.assertIn("Appropriate Use Guidelines", html)
+        self.assertIn("Feedback and Issue Reports", html)
 
     def test_challenge_route_payload_uses_environment_variable(self):
         original_value = os.environ.get("OPENAI_APPS_CHALLENGE")

@@ -285,14 +285,9 @@ def terms_html():
 
 
 def support_html():
-    return html_page(
-        "Support",
-        f"""
-        <div class="eyebrow">Support</div>
-        <h1>Support</h1>
-        <p>Support email: <a href="mailto:{SUPPORT_EMAIL}">{SUPPORT_EMAIL}</a></p>
-        """,
-    )
+    support_path = os.path.join(os.path.dirname(__file__), "support.html")
+    with open(support_path, "r", encoding="utf-8") as support_file:
+        return support_file.read()
 
 
 def handle_mcp_request(payload):
