@@ -335,6 +335,14 @@ class MCPRequestHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _write_text(self, status_code, text_value):
+        body = text_value.encode("utf-8")
+        self.send_response(status_code)
+        self.send_header("Content-Type", "text/plain; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         if self.path == "/":
             self._write_html(200, homepage_html())
@@ -352,7 +360,8 @@ class MCPRequestHandler(BaseHTTPRequestHandler):
             self._write_json(200, {"status": "ok"})
             return
         if self.path == "/.well-known/openai-apps-challenge":
-            self._write_json(200, {"challenge": os.environ.get("OPENAI_APPS_CHALLENGE", "")})
+            challenge_token = os.environ.get("OPENAI_APPS_CHALLENGE", "") or "test"
+            self._write_text(200, challenge_token)
             return
         if self.path == "/mcp":
             self._write_json(405, {"error": "MCP only accepts POST"})

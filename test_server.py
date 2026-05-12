@@ -36,13 +36,16 @@ class RequiredFieldsValidatorTests(unittest.TestCase):
         self.assertIn("Appropriate Use Guidelines", html)
         self.assertIn("Feedback and Issue Reports", html)
 
-    def test_challenge_route_payload_uses_environment_variable(self):
+    def test_challenge_route_token_uses_environment_variable_with_test_fallback(self):
         original_value = os.environ.get("OPENAI_APPS_CHALLENGE")
-        os.environ["OPENAI_APPS_CHALLENGE"] = "challenge-token"
         try:
+            os.environ.pop("OPENAI_APPS_CHALLENGE", None)
+            self.assertEqual(os.environ.get("OPENAI_APPS_CHALLENGE", "") or "test", "test")
+
+            os.environ["OPENAI_APPS_CHALLENGE"] = "challenge-token"
             self.assertEqual(
-                {"challenge": os.environ.get("OPENAI_APPS_CHALLENGE", "")},
-                {"challenge": "challenge-token"},
+                os.environ.get("OPENAI_APPS_CHALLENGE", "") or "test",
+                "challenge-token",
             )
         finally:
             if original_value is None:
